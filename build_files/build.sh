@@ -20,8 +20,8 @@ HYPR_COPR=lionheartp/Hyprland
 
 # The family's apps (SuperAwesomeMagical Browser, Music, Email and the Orchestrator's agent): a
 # release tag each, or empty for the newest. CI passes the newest explicitly and labels the image with them;
-# .github/workflows/follow-apps.yml rebuilds when any has a newer one (the browser's carry Firefox's
-# security fixes).
+# .github/workflows/follow-apps.yml rebuilds when any has a newer one (the browser's carry Ladybird's
+# security fixes: it follows Ladybird's releases within hours).
 BROWSER_TAG=${BROWSER_TAG:-}
 MUSIC_TAG=${MUSIC_TAG:-}
 EMAIL_TAG=${EMAIL_TAG:-}
@@ -86,7 +86,8 @@ install_release_rpm() { # owner/repo tag asset
     dnf -y install --setopt=install_weak_deps=False "$dir/$3"
 }
 
-# SuperAwesomeMagical Browser (Firefox in the family's look), in place of Fedora's Firefox.
+# SuperAwesomeMagical Browser (Ladybird in the family's look, with Bitwarden built in), in place of Fedora's Firefox.
+# Its package carries its own build of Ladybird; what that needs comes from Fedora.
 BROWSER_TAG=${BROWSER_TAG:-$(/ctx/newest-release.sh 603Madison/SuperAwesomeMagicalBrowser)}
 test -n "$BROWSER_TAG"
 dnf -y remove firefox firefox-langpacks
@@ -241,8 +242,22 @@ EOF
 python3 /ctx/plymouth.py /usr/share/plymouth/themes/spinner \
     /usr/share/plymouth/themes/superawesomemagical "/usr/share/fonts/lexend/Lexend[wght].ttf"
 plymouth-set-default-theme superawesomemagical
-kver=$(ls /usr/lib/modules)
-test "$(echo "$kver" | wc -l)" -eq 1
+# The kernel is the one directory in /usr/lib/modules with a kernel in it. Universal Blue's base can
+# leave another behind when it swaps Fedora's newer kernel for its own (as its 2026-11-28 image did
+# with 7.3.6): the kernel and its modules are gone, but depmod's index files and empty folders stay.
+# Such a leftover goes; one that still holds modules stops the build, as that would be something new.
+mapfile -t kernels < <(find /usr/lib/modules -mindepth 2 -maxdepth 2 -name vmlinuz -printf '%h\n')
+test "${#kernels[@]}" -eq 1
+kver=$(basename "${kernels[0]}")
+for dir in /usr/lib/modules/*; do
+    [ "$dir" = "/usr/lib/modules/$kver" ] && continue
+    if find "$dir" -name '*.ko*' -print -quit | grep -q .; then
+        echo "$dir has kernel modules but no kernel" >&2
+        exit 1
+    fi
+    echo "Removing $dir, left over from a kernel that's no longer in the image"
+    rm -rf "$dir"
+done
 DRACUT_NO_XATTR=1 dracut --force --reproducible --kver "$kver" "/usr/lib/modules/$kver/initramfs.img"
 chmod 0600 "/usr/lib/modules/$kver/initramfs.img"
 
