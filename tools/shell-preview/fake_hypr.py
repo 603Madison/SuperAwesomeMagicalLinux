@@ -37,7 +37,7 @@ def client(n, cls, title, ws_id, ws_name, x, y):
 
 # FAKE_WINDOWS=1: a few open windows (one minimized), for screenshots of the taskbar.
 CLIENTS = [
-    client(1, "io.github._603madison.SuperAwesomeMagicalBrowser", "SuperAwesomeMagical Browser", 1, "1", 300, 120),
+    client(1, "org.ladybird.Ladybird", "New Tab - Ladybird", 1, "1", 300, 120),
     client(2, "foot", "Terminal", 1, "1", 520, 380),
     client(3, "org.gnome.Nautilus", "Home", 1, "1", 700, 200),
     client(4, "io.github._603madison.SuperAwesomeMagicalMusic", "SuperAwesomeMagicalMusic", -98, "special:minimized", 400, 300),

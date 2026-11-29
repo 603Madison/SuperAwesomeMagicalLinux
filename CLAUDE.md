@@ -43,7 +43,7 @@ public domain or CC0/CC BY and credited in `CREDITS.md`.
   no longer match; fix the patch list rather than loosening it.
 - The family's apps (SuperAwesomeMagical Browser in place of Fedora's Firefox, the Music and
   Email desktop apps, SuperAwesomeMagicalOrchestrator's agent): not pinned on purpose. They're the
-  owner's own releases, and the browser's carry Firefox's security fixes. CI looks up each one's
+  owner's own releases, and the browser's carry Ladybird's security fixes (it follows Ladybird's releases). CI looks up each one's
   newest release (`build_files/newest-release.sh`, which reads where `releases/latest/download/`
   redirects: the sandbox's proxy blocks the release pages), passes it as
   `BROWSER_TAG`/`MUSIC_TAG`/`EMAIL_TAG`/`ORCHESTRATOR_TAG` and labels the image with it

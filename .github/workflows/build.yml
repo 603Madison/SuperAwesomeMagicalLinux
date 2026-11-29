@@ -3,7 +3,7 @@ name: Build image
 # Builds the OS image and, on the default branch, publishes it to GitHub's container registry.
 # Installed systems update from there, so the daily rebuild is how Fedora's and Universal Blue's
 # fixes reach them, and follow-apps.yml starts one when one of the family's apps (SuperAwesomeMagical
-# Browser, whose releases carry Firefox's security fixes, Music, Email or the Orchestrator's agent)
+# Browser, whose releases carry Ladybird's security fixes, Music, Email or the Orchestrator's agent)
 # has a new release. Other branches and pull requests only build and check.
 
 on:

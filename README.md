@@ -29,7 +29,7 @@ rounded cards.
 | Base | Fedora 45 via [Universal Blue](https://universal-blue.org)'s `base-main` (codecs, firmware, drivers) |
 | Desktop | [Hyprland](https://hypr.land) 0.57, set up as a normal floating desktop with our title bars, and the SuperAwesomeMagical shell (`shell/`, built on Quickshell) |
 | Sign-in | SDDM with our own theme |
-| The family's apps | [SuperAwesomeMagical Browser](https://github.com/603Madison/SuperAwesomeMagicalBrowser) (Firefox in the family's look, tabs down the side), [Music](https://github.com/603Madison/SuperAwesomeMagicalMusic) (the desktop app for your Music server) and [Email](https://github.com/603Madison/SuperAwesomeMagicalEmail) (your mail, signed in with Authentik; the handler for mail links), and [SuperAwesomeMagicalOrchestrator](https://github.com/603Madison/SAM-DeviceOrchestrator)'s agent (one sign-in for all of them, and this computer among your devices), each its newest release |
+| The family's apps | [SuperAwesomeMagical Browser](https://github.com/603Madison/SuperAwesomeMagicalBrowser) (Ladybird in the family's look, tabs down the side, Bitwarden built in), [Music](https://github.com/603Madison/SuperAwesomeMagicalMusic) (the desktop app for your Music server) and [Email](https://github.com/603Madison/SuperAwesomeMagicalEmail) (your mail, signed in with Authentik; the handler for mail links), and [SuperAwesomeMagicalOrchestrator](https://github.com/603Madison/SAM-DeviceOrchestrator)'s agent (one sign-in for all of them, and this computer among your devices), each its newest release |
 | Apps | Files (Nautilus), Text Editor, Image Viewer, Terminal (foot, fish), mpv, Software (Flathub) |
 | Fonts | Lexend (interface), Cascadia Code Nerd Font (code), Material Symbols (icons) |
 
@@ -54,7 +54,7 @@ systemctl reboot
 
 Either way, the system then follows `ghcr.io/603madison/superawesomemagicallinux:latest`, which
 CI rebuilds every day with Fedora's latest updates, within a few hours of a new release of the
-browser, Music, Email or the Orchestrator's agent (so Firefox's security fixes arrive quickly), and
+browser, Music, Email or the Orchestrator's agent (so the browser's security fixes arrive quickly), and
 after every change here.
 
 ## Updating

@@ -1,8 +1,8 @@
 name: Follow the apps
 
 # The image carries the family's own apps from their GitHub releases: SuperAwesomeMagical Browser
-# (Firefox, so its releases carry Firefox's security fixes; its CI releases within hours of
-# Mozilla), Music, Email and the Orchestrator's agent. Every three hours this compares each one's
+# (Ladybird, so its releases carry Ladybird's security fixes; its CI releases within hours of
+# Ladybird), Music, Email and the Orchestrator's agent. Every three hours this compares each one's
 # newest release with the one the published image was built with (the image's
 # io.github.603madison.superawesomemagical<app> labels) and, when the
 # image is behind, starts "Build image", which publishes; the installer ISO follows on its own.
