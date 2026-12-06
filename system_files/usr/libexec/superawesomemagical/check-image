@@ -164,7 +164,10 @@ libs_resolve() { ! ldd "$1" | grep -q "not found"; }
 check "SuperAwesomeMagical Browser instead of Firefox" sh -c '! rpm -q firefox >/dev/null && rpm -q superawesomemagicalbrowser'
 check "browser starts" sh -c 'HOME=$(mktemp -d) XDG_RUNTIME_DIR=$(mktemp -d) QT_QPA_PLATFORM=offscreen superawesomemagicalbrowser --version | grep -q "^Version "'
 check "browser has Bitwarden's client" test -x /usr/lib/superawesomemagicalbrowser/bitwarden/bw
-check "browser's libraries resolve" libs_resolve /usr/lib/superawesomemagicalbrowser/ladybird/bin/Ladybird
+# Ladybird names its executable "ladybird" from 2026.49 on ("Ladybird" before).
+ladybird_bin=/usr/lib/superawesomemagicalbrowser/ladybird/bin/ladybird
+[ -x "$ladybird_bin" ] || ladybird_bin=/usr/lib/superawesomemagicalbrowser/ladybird/bin/Ladybird
+check "browser's libraries resolve" libs_resolve "$ladybird_bin"
 for t in x-scheme-handler/https text/html application/pdf; do
     check "browser opens $t" test "$(default_for $t)" = io.github._603madison.SuperAwesomeMagicalBrowser.desktop
 done
