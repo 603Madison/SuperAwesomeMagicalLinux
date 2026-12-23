@@ -3,14 +3,14 @@
 # (Quickshell, M3Shapes, libcava), installing to / for the shell stage to build against and to
 # /out for the OS image. Compilers and -devel packages stay out of the image.
 #
-# Quickshell and M3Shapes are the exact revisions the shell's upstream release was made against
-# (shell/UPSTREAM.md). Quickshell uses Qt's private API, so it's compiled here against the Qt the
+# Quickshell and M3Shapes are the exact revisions an upstream release of the shell was made against
+# (shell/UPSTREAM.md; Quickshell's may be newer than ours when Fedora's Qt needs it). Quickshell uses Qt's private API, so it's compiled here against the Qt the
 # image ships rather than taken prebuilt: every image build recompiles it, and a Fedora Qt update
 # can't leave it mismatched.
 set -xeuo pipefail
 
-QUICKSHELL_REV=2d3b3e9c70ef380dff751b61d334dc88df016c29 # pinned by Caelestia shell v2.5.0's flake.lock
-M3SHAPES_REV=32ad9ce328bb77ed349b40a3be10ee9ea610b8ab   # pinned by Caelestia shell v2.5.0's flake.lock
+QUICKSHELL_REV=9b0f339b19057f4731bf3b48293307d7ef241671 # pinned by Caelestia shell v2.6.0's flake.lock; builds with Qt 6.12, which 2.5.0's doesn't
+M3SHAPES_REV=32ad9ce328bb77ed349b40a3be10ee9ea610b8ab   # pinned by Caelestia shell v2.5.0's and v2.6.0's flake.lock
 LIBCAVA_REV=f03278ef9e5e7948fb206453d2f02758f8db216c    # LukashonakV/cava 1.0.0
 
 OUT=/out
